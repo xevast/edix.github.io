@@ -18,7 +18,7 @@ Open `http://localhost:3000`. `npm run build` creates the static website in `out
 - Freehand page annotations and undo; export creates a new PDF copy with annotations embedded.
 - Client-side checks for the `.pdf` extension, non-empty file, `%PDF-` signature, and a 25 MiB maximum.
 - Searchable, level-filtered directory of all 41 requirement sections, with links to the source PDF.
-- Static export configured for the repository's GitHub Pages project URL.
+- `npm run publish:pages` builds with the project base path and copies the static export to the Pages root.
 - Source requirements document and section-level status tracker.
 
 The editor is an early milestone, not a complete PDF editor. It does not implement text editing, page rearrangement, forms, OCR, conversion, accounts, remote storage, AI, collaboration, or billing. Basic PDF signature checks are not malware scanning or full validation.
@@ -27,4 +27,4 @@ The editor is an early milestone, not a complete PDF editor. It does not impleme
 
 The supplied PDF is preserved at [`docs/requirements/PDF_Editor_App_Complete_Features_List.pdf`](docs/requirements/PDF_Editor_App_Complete_Features_List.pdf). It contains 41 sections and 866 requirements. [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md) records progress at section level; a catalog entry is not proof of implementation.
 
-The deployment workflow builds and publishes the static export to GitHub Pages. Server-dependent features such as accounts, database storage, OCR services, and authenticated APIs require a separate Node.js backend and are not part of this static release.
+The repository is configured to publish `main` from the root. Run `npm run publish:pages`, then commit and push to publish the export. Server-dependent features such as accounts, database storage, OCR services, and authenticated APIs require a separate Node.js backend and are not part of this static release.

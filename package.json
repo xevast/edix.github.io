@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "publish:pages": "node scripts/publish-pages.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint ."
   },

@@ -50,7 +50,7 @@ Statuses: **Not Started**, **In Progress**, **Implemented**, **Tested**, **Compl
 | EDIX-38 | Tech Stack & Project Structure | 9 | 17 | 1 | In Progress | Next.js, React, TypeScript, Tailwind CSS, Zustand, PDF.js, and pdf-lib are set up; other stack components remain. |
 | EDIX-39 | UI/UX Design System | 9 | 15 | 2 | In Progress | Red/black brand refresh and responsive page are implemented; full application design system remains. |
 | EDIX-40 | Deliverables & Documentation | 9 | 14 | 1–11 | In Progress | Static-site and source requirements are documented; backend deliverables remain. |
-| EDIX-41 | Deployment & DevOps | 9 | 13 | 10–11 | In Progress | The Pages workflow is added; switch the repository source to Actions and verify the first deployment. |
+| EDIX-41 | Deployment & DevOps | 9 | 13 | 10–11 | In Progress | The static publisher targets the existing `main` root source; verify the first live deployment. |
 
 **Count check:** 41 sections · 866 requirements. Status is tracked at section level; no section is marked Completed. The editor supports basic local viewing, freehand drawing, and export, not the full feature set.
 
@@ -62,7 +62,7 @@ Statuses: **Not Started**, **In Progress**, **Implemented**, **Tested**, **Compl
 | Responsive Next.js application | In Progress | Home and `/editor` routes use React, TypeScript, Tailwind CSS, and responsive styles. |
 | Local PDF rendering | In Progress | PDF.js renders selected files up to 25 MiB with page selection and zoom. |
 | Freehand annotation and export | In Progress | In-memory strokes can be undone and embedded into a newly downloaded copy with pdf-lib. |
-| Static GitHub Pages export | In Progress | Next.js writes a base-path-aware export to `out/`; workflow deployment must be configured in repository settings. |
+| Static GitHub Pages export | In Progress | `npm run publish:pages` writes a base-path-aware export into the repository root for Pages. |
 | Full feature inventory | In Progress | The source PDF and 41-section tracker are present; individual requirements are not all tracked here. |
 
 ## Completion record

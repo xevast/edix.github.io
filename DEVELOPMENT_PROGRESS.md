@@ -12,7 +12,7 @@ The supplied PDF in `docs/requirements/` defines 41 sections and 866 requirement
 - [x] Render a locally selected PDF with PDF.js, page navigation, and zoom.
 - [x] Add in-memory freehand annotations with undo and export a copy using pdf-lib.
 - [x] Configure static export for GitHub Pages.
-- [x] Add a GitHub Actions Pages deployment workflow.
+- [x] Add a static export publisher for the existing GitHub Pages root source.
 - [x] Preserve the source requirements PDF and existing repository documentation.
 
 ## Current limits
@@ -21,7 +21,7 @@ The supplied PDF in `docs/requirements/` defines 41 sections and 866 requirement
 - [ ] PostgreSQL/Prisma schema and migrations, Redis/BullMQ, and persistent account data.
 - [ ] Authentication, private storage, malware scanning, document sanitization, and recovery.
 - [ ] Conversion, OCR, AI, student, India-specific, cloud, collaboration, and billing features.
-- [ ] Switch the repository's Pages source from branch publishing to GitHub Actions.
+- [ ] Verify the first root-branch deployment and live Pages URL.
 - [ ] Node.js backend, database, authentication, and server-dependent requirements.
 - [ ] Cross-browser, assistive-technology, performance, and production security testing.
 

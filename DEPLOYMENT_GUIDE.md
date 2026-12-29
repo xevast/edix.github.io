@@ -15,10 +15,16 @@ Visit `http://localhost:3000`. To build the static site:
 npm run build
 ```
 
-The export is written to `out/`. For the GitHub Pages project URL, set `NEXT_PUBLIC_BASE_PATH=/edix.github.io` during the build; the deployment workflow does this automatically.
+The export is written to `out/`. For the GitHub Pages project URL, use `npm run publish:pages` to build with `NEXT_PUBLIC_BASE_PATH=/edix.github.io` and copy the export to the repository root.
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` builds and deploys `out/` on pushes to `main` and on manual workflow dispatch. The repository's Pages source must be set to **GitHub Actions**. The production URL is <https://xevast.github.io/edix.github.io/>.
+The repository already publishes the root of `main` to GitHub Pages. Run:
+
+```bash
+npm run publish:pages
+```
+
+This builds with the `/edix.github.io` base path, copies the static export to the repository root, and writes `.nojekyll` so Next.js assets under `_next/` are served. Commit and push the generated files to publish them at <https://xevast.github.io/edix.github.io/>.
 
 The static website does not support server-side API routes, accounts, databases, Redis workers, or remote document storage. Those require a separately hosted Node.js backend.

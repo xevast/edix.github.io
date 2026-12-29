@@ -13,7 +13,7 @@ The application is a Next.js App Router project exported as static files for Git
 | PDF output | pdf-lib | Embed freehand strokes into a new local PDF copy. |
 | Icons | Lucide React | Interface controls and feature illustrations. |
 | Source requirements | Supplied PDF in `docs/requirements/` | Source of truth for 41 sections and 866 requirements. |
-| Hosting | GitHub Pages | GitHub Actions builds the static export and publishes it to `/edix.github.io/`. |
+| Hosting | GitHub Pages | `main` root publishing serves the static export at `/edix.github.io/`. |
 
 ## Current data flow
 
@@ -24,8 +24,9 @@ Browser
   ├── Freehand annotations → in-memory Zustand state
   └── Original PDF + annotations → pdf-lib → downloaded PDF copy
 
-GitHub Pages
-  └── Static export from Next.js, deployed by GitHub Actions
+Local publish script
+  └── Next.js static export copied into the repository root
+       └── GitHub Pages publishes `main` root
 ```
 
 PDF bytes are read into browser memory only. The client checks file extension, size, and leading signature before PDF.js parses the file. Those checks do not prove that a document is safe or fully valid. The app does not persist PDFs or annotations.
