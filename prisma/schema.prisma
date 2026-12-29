@@ -1,0 +1,330 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum DocumentStatus {
+  ACTIVE
+  TRASHED
+  PROCESSING
+  FAILED
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  EXPIRED
+}
+
+enum ShareAccess {
+  VIEW
+  COMMENT
+  EDIT
+}
+
+model User {
+  id                 String          @id @default(cuid())
+  email              String          @unique
+  passwordHash       String?
+  displayName        String?
+  role               UserRole        @default(USER)
+  emailVerifiedAt    DateTime?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  sessions           Session[]
+  documents          Document[]      @relation("DocumentOwner")
+  projects           Project[]
+  folders            Folder[]        @relation("FolderOwner")
+  preference         UserPreference?
+  processingJobs     ProcessingJob[]
+  subscriptions      Subscription[]
+  auditLogs          AuditLog[]      @relation("AuditActor")
+  tags               Tag[]
+  shares             Share[]         @relation("ShareCreator")
+  permissions        Permission[]
+  annotations        Annotation[]
+  comments           Comment[]
+  signatures         Signature[]
+  notifications      Notification[]
+  apiKeys            ApiKey[]
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  userId     String
+  tokenHash  String   @unique
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  userAgent  String?
+  ipAddress  String?
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Document {
+  id            String            @id @default(cuid())
+  ownerId       String
+  projectId     String?
+  folderId      String?
+  name          String
+  mimeType      String
+  sizeBytes     BigInt
+  sha256        String
+  storageKey    String
+  pageCount     Int?
+  status        DocumentStatus    @default(ACTIVE)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  deletedAt     DateTime?
+  owner         User              @relation("DocumentOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  project       Project?          @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  folder        Folder?           @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  versions      DocumentVersion[]
+  processingJobs ProcessingJob[]
+  shares        Share[]
+  permissions   Permission[]
+  annotations   Annotation[]
+  comments      Comment[]
+  tags          DocumentTag[]
+
+  @@index([ownerId, updatedAt])
+  @@index([ownerId, deletedAt])
+  @@index([folderId])
+}
+
+model Project {
+  id        String     @id @default(cuid())
+  ownerId   String
+  name      String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  owner     User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  documents Document[]
+  folders   Folder[]
+
+  @@unique([ownerId, name])
+  @@index([ownerId, updatedAt])
+}
+
+model Folder {
+  id        String     @id @default(cuid())
+  ownerId   String
+  projectId String?
+  parentId  String?
+  name      String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  owner     User       @relation("FolderOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  project   Project?   @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  parent    Folder?    @relation("FolderTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children  Folder[]   @relation("FolderTree")
+  documents Document[]
+
+  @@unique([ownerId, parentId, name])
+  @@index([ownerId, parentId])
+}
+
+model DocumentVersion {
+  id         String   @id @default(cuid())
+  documentId String
+  version    Int
+  storageKey String
+  sha256     String
+  sizeBytes  BigInt
+  createdAt  DateTime @default(now())
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, version])
+  @@index([documentId, createdAt])
+}
+
+model UserPreference {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  theme     String   @default("system")
+  locale    String   @default("en")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ProcessingJob {
+  id          String    @id @default(cuid())
+  userId      String
+  documentId  String?
+  type        String
+  status      JobStatus @default(QUEUED)
+  progress    Int       @default(0)
+  errorCode   String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  completedAt DateTime?
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document    Document? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Subscription {
+  id                String             @id @default(cuid())
+  userId            String
+  planCode          String
+  status            SubscriptionStatus @default(TRIALING)
+  provider          String?
+  providerReference String?
+  currentPeriodEnd  DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([provider, providerReference])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+}
+
+model Tag {
+  id        String        @id @default(cuid())
+  ownerId   String
+  name      String
+  createdAt DateTime      @default(now())
+  owner     User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  documents DocumentTag[]
+
+  @@unique([ownerId, name])
+}
+
+model DocumentTag {
+  documentId String
+  tagId      String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  tag        Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([documentId, tagId])
+}
+
+model Share {
+  id          String      @id @default(cuid())
+  documentId  String
+  createdById String
+  tokenHash   String?     @unique
+  access      ShareAccess @default(VIEW)
+  expiresAt   DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime    @default(now())
+  document    Document    @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdBy   User        @relation("ShareCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([documentId, expiresAt])
+}
+
+model Permission {
+  id         String      @id @default(cuid())
+  documentId String
+  userId     String
+  access     ShareAccess
+  createdAt  DateTime    @default(now())
+  document   Document    @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, userId])
+  @@index([userId, access])
+}
+
+model Annotation {
+  id         String   @id @default(cuid())
+  documentId String
+  userId     String
+  pageNumber Int
+  type       String
+  payload    Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, pageNumber])
+}
+
+model Comment {
+  id         String   @id @default(cuid())
+  documentId String
+  userId     String
+  pageNumber Int?
+  body       String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, createdAt])
+}
+
+model Signature {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  storageKey String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  userId     String
+  name       String
+  keyHash    String    @unique
+  lastUsedAt DateTime?
+  expiresAt  DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+}
