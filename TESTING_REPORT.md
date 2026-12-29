@@ -21,7 +21,8 @@
 | Console errors | Passed; zero console errors. |
 | Responsive viewport widths 360, 390, 768, 1024, 1440, 1920 | Passed; no horizontal overflow at any tested width. |
 | Cross-browser and assistive-technology testing | Not run. |
-| GitHub Pages live URL | Not re-verified in this update. |
+| GitHub Pages build | Passed; Pages reports `built` for commit `e87883491a94f7b6334ab96b9c326a3ab9952c32`. |
+| Direct public URL check | Blocked in this environment by DNS resolution (`Could not resolve host: xevast.github.io`); the Pages build itself succeeded. |
 
 ## Scope note
 
