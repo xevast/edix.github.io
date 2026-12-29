@@ -28,3 +28,4 @@ The editor is an early milestone, not a complete PDF editor. It does not impleme
 The supplied PDF is preserved at [`docs/requirements/PDF_Editor_App_Complete_Features_List.pdf`](docs/requirements/PDF_Editor_App_Complete_Features_List.pdf). It contains 41 sections and 866 requirements. [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md) records progress at section level; a catalog entry is not proof of implementation.
 
 The repository is configured to publish `main` from the root. Run `npm run publish:pages`, then commit and push to publish the export. Server-dependent features such as accounts, database storage, OCR services, and authenticated APIs require a separate Node.js backend and are not part of this static release.
+<!-- Trigger Pages rebuild -->
