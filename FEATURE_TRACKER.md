@@ -10,11 +10,11 @@ Statuses: **Not Started**, **In Progress**, **Implemented**, **Tested**, **Compl
 
 | ID | Section | Level | Requirements | Phase | Status | Current implementation / remaining work |
 | --- | --- | --- | ---: | --- | --- | --- |
-| EDIX-01 | Viewing & Navigation | 1 | 27 | 3–4 | In Progress | Browser-based local PDF preview only; implement the full viewer and verify all 27 requirements. |
+| EDIX-01 | Viewing & Navigation | 1 | 27 | 3–4 | In Progress | PDF.js renders local documents with page navigation and zoom; remaining viewer requirements are not implemented or verified. |
 | EDIX-02 | Page Management | 1 | 23 | 5 | Not Started | Implement and test page operations. |
 | EDIX-03 | Basic Content Additions | 1 | 23 | 4 | Not Started | Implement and test content insertion tools. |
-| EDIX-04 | Basic Annotation | 1 | 16 | 4 | Not Started | Implement and test annotation tools and export. |
-| EDIX-05 | Save & Share | 1 | 14 | 4 | Not Started | Implement save, export, recovery, and sharing behavior. |
+| EDIX-04 | Basic Annotation | 1 | 16 | 4 | In Progress | Freehand strokes, per-page undo, and annotation export are available; the other annotation requirements remain. |
+| EDIX-05 | Save & Share | 1 | 14 | 4 | In Progress | Export downloads a new annotated PDF; save recovery and sharing are not implemented. |
 | EDIX-06 | Handwriting & Drawing Tools | 2 | 36 | 4 | Not Started | Implement pen, eraser, selection, and stylus behavior. |
 | EDIX-07 | Text & Content Editing | 2 | 34 | 4 | Not Started | Implement text and object editing with PDF limitations documented. |
 | EDIX-08 | Forms | 2 | 19 | 4 | Not Started | Implement form field editing and data import/export. |
@@ -40,30 +40,30 @@ Statuses: **Not Started**, **In Progress**, **Implemented**, **Tested**, **Compl
 | EDIX-28 | Settings & Customization | 7 | 14 | 2, 3 | Not Started | Theme preference is available; implement and test remaining preferences and controls. |
 | EDIX-29 | Document Insights & Analysis | 7 | 10 | 5, 6 | Not Started | Implement metadata, readability, and document health analysis. |
 | EDIX-30 | Dashboard & File Management | 8 | 26 | 3 | Not Started | Requires accounts, persistent files, folders, and upload management. |
-| EDIX-31 | PDF Tools Hub | 8 | 27 | 2, 5–6 | In Progress | The section directory is present; only local PDF preview is available as a tool. |
+| EDIX-31 | PDF Tools Hub | 8 | 27 | 2, 5–6 | In Progress | The `/editor` route provides local viewing, freehand annotation, and export; the other tools are not implemented. |
 | EDIX-32 | Authentication & Account | 8 | 22 | 7 | Not Started | Requires secure backend authentication and account flows. |
 | EDIX-33 | Upload & File Security | 8 | 24 | 8 | Not Started | Current local preview has basic checks only; implement backend validation and security controls. |
 | EDIX-34 | Error Handling & Recovery | 8 | 17 | 8–9 | Not Started | Implement recovery and error handling across processing tools. |
-| EDIX-35 | Database Design | 8 | 22 | 1, 7 | Not Started | No database is present; design and migrate only when backend work is approved. |
-| EDIX-36 | Backend Architecture & API | 8 | 23 | 1, 7 | Not Started | No API or backend is present. |
+| EDIX-35 | Database Design | 8 | 22 | 1, 7 | Not Started | No database is configured; schema, migrations, retention, and backups remain. |
+| EDIX-36 | Backend Architecture & API | 8 | 23 | 1, 7 | Not Started | The GitHub Pages release is static; document, account, queue, and processing APIs need a separate backend. |
 | EDIX-37 | Testing & QA | 8 | 16 | 9 | In Progress | Static-site and preview checks exist; remaining test types require real features. |
-| EDIX-38 | Tech Stack & Project Structure | 9 | 17 | 1 | Blocked | The earlier request selected plain HTML/CSS/JavaScript instead of the framework stack listed in the source. |
+| EDIX-38 | Tech Stack & Project Structure | 9 | 17 | 1 | In Progress | Next.js, React, TypeScript, Tailwind CSS, Zustand, PDF.js, and pdf-lib are set up; other stack components remain. |
 | EDIX-39 | UI/UX Design System | 9 | 15 | 2 | In Progress | Red/black brand refresh and responsive page are implemented; full application design system remains. |
 | EDIX-40 | Deliverables & Documentation | 9 | 14 | 1–11 | In Progress | Static-site and source requirements are documented; backend deliverables remain. |
-| EDIX-41 | Deployment & DevOps | 9 | 13 | 10–11 | In Progress | Static GitHub Pages deployment is configured; production backend infrastructure remains. |
+| EDIX-41 | Deployment & DevOps | 9 | 13 | 10–11 | In Progress | The Pages workflow is added; switch the repository source to Actions and verify the first deployment. |
 
-**Count check:** 41 sections · 866 requirements. Status is tracked at section level; no section is marked Completed. The local PDF preview is a limited browser utility, not a complete PDF viewer/editor implementation.
+**Count check:** 41 sections · 866 requirements. Status is tracked at section level; no section is marked Completed. The editor supports basic local viewing, freehand drawing, and export, not the full feature set.
 
 ## Current working scope
 
 | Feature | Status | Implementation and verification |
 | --- | --- | --- |
 | EDIX logo and red/black identity | In Progress | Source image is `assets/edix.jpeg`, used in the header, hero, and footer. |
-| Responsive static website | In Progress | `index.html`, `styles.css`, and `script.js`; no framework, build step, or server runtime. |
-| Searchable 41-section roadmap | Tested | Search and level filter use the section inventory in `script.js`; each section links to its source PDF page. |
-| Local PDF preview | Tested | Browser file picker/drop, `.pdf` extension, 25 MiB limit, `%PDF-` prefix, temporary Blob URL, open separately, and close/revoke. |
-| Theme and mobile navigation | Tested | Light/dark preference and responsive navigation use browser-native APIs. |
-| Keyboard shortcuts | Implemented | `/` focuses feature search; Ctrl/Cmd+O opens the PDF picker; Escape closes mobile navigation. |
+| Responsive Next.js application | In Progress | Home and `/editor` routes use React, TypeScript, Tailwind CSS, and responsive styles. |
+| Local PDF rendering | In Progress | PDF.js renders selected files up to 25 MiB with page selection and zoom. |
+| Freehand annotation and export | In Progress | In-memory strokes can be undone and embedded into a newly downloaded copy with pdf-lib. |
+| Static GitHub Pages export | In Progress | Next.js writes a base-path-aware export to `out/`; workflow deployment must be configured in repository settings. |
+| Full feature inventory | In Progress | The source PDF and 41-section tracker are present; individual requirements are not all tracked here. |
 
 ## Completion record
 

@@ -1,31 +1,30 @@
 # EDIX by XEVAST
 
-EDIX is a browser-based PDF website built with plain HTML, CSS, and JavaScript. It is published as a static GitHub Pages site; it is not a native mobile app and has no framework build step.
+EDIX is a browser-based PDF workspace published as a static GitHub Pages website. It is built with Next.js, React, TypeScript, Tailwind CSS, PDF.js, pdf-lib, and Zustand. PDF viewing, drawing, and export run in the browser; this release does not upload documents or include accounts, cloud storage, OCR, conversion services, or a database.
 
 ## Run locally
 
 ```bash
-python3 -m http.server 8080
+npm ci
+npm run dev
 ```
 
-Open `http://localhost:8080`. No package install, build, database, or backend is required.
+Open `http://localhost:3000`. `npm run build` creates the static website in `out/`. `npm run typecheck` and `npm run lint` check the source.
 
-## What works in this release
+## Available now
 
-- Responsive EDIX website using the supplied red/black logo.
-- Light/dark theme and mobile navigation.
-- Searchable directory of all 41 sections in the supplied requirements document, with section counts and source-page links.
-- Local PDF preview: choose or drop a PDF up to 25 MiB. The page checks the `.pdf` extension, non-empty size, and `%PDF-` prefix, then opens a temporary Blob URL in the browser's built-in PDF viewer.
-- Keyboard shortcuts: `/` focuses feature search; Ctrl/Cmd+O opens the PDF picker; Escape closes the mobile menu.
+- Responsive EDIX home page and dedicated `/editor` workspace.
+- Local PDF.js rendering with page navigation and zoom.
+- Freehand page annotations and undo; export creates a new PDF copy with annotations embedded.
+- Client-side checks for the `.pdf` extension, non-empty file, `%PDF-` signature, and a 25 MiB maximum.
+- Searchable, level-filtered directory of all 41 requirement sections, with links to the source PDF.
+- Static export configured for the repository's GitHub Pages project URL.
+- Source requirements document and section-level status tracker.
 
-The preview is not a PDF editor, malware scanner, or full PDF validator. Editing, conversion, OCR, accounts, cloud storage, AI, and other listed capabilities are roadmap work, not active tools.
+The editor is an early milestone, not a complete PDF editor. It does not implement text editing, page rearrangement, forms, OCR, conversion, accounts, remote storage, AI, collaboration, or billing. Basic PDF signature checks are not malware scanning or full validation.
 
-## Requirements source and progress
+## Requirements and delivery status
 
-The source PDF is included at [`docs/requirements/PDF_Editor_App_Complete_Features_List.pdf`](docs/requirements/PDF_Editor_App_Complete_Features_List.pdf). The feature list contains 41 sections and 866 requirements. See [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md) for section counts, status, and current scope.
+The supplied PDF is preserved at [`docs/requirements/PDF_Editor_App_Complete_Features_List.pdf`](docs/requirements/PDF_Editor_App_Complete_Features_List.pdf). It contains 41 sections and 866 requirements. [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md) records progress at section level; a catalog entry is not proof of implementation.
 
-## Live website
-
-GitHub Pages publishes the repository root from `main`: <https://xevast.github.io/edix.github.io/>.
-
-See [`DEPLOYMENT_GUIDE.md`](DEPLOYMENT_GUIDE.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`SECURITY_CHECKLIST.md`](SECURITY_CHECKLIST.md), and [`TESTING_REPORT.md`](TESTING_REPORT.md) for deployment boundaries and verification status.
+The deployment workflow builds and publishes the static export to GitHub Pages. Server-dependent features such as accounts, database storage, OCR services, and authenticated APIs require a separate Node.js backend and are not part of this static release.

@@ -2,28 +2,27 @@
 
 ## Requirements source
 
-The supplied PDF is now included in `docs/requirements/`. It defines 41 sections and 866 individual requirements. All sections and counts are represented in the searchable website roadmap and [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md). The requirements are not all implemented: current functionality is the redesigned static site and local PDF preview.
+The supplied PDF in `docs/requirements/` defines 41 sections and 866 requirements. The section-level tracker is [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md); individual requirements still need implementation and verification before their sections can be completed.
 
-## Completed in this update
+## Completed in this milestone
 
-- [x] Add the supplied EDIX logo to the repository and use it in the site identity.
-- [x] Refresh the website with a red/black design aligned with the logo.
-- [x] Include the source PDF in the repository and link it from the site.
-- [x] Add searchable, level-filtered coverage of all 41 sections and their source counts.
-- [x] Mark roadmap features separately from the available local PDF preview.
-- [x] Keep the site plain HTML, CSS, and vanilla JavaScript for GitHub Pages.
+- [x] Add a Next.js App Router application with TypeScript and Tailwind CSS.
+- [x] Build responsive home and PDF editor routes.
+- [x] Add a searchable, level-filtered directory for all 41 sections and 866 requirement counts.
+- [x] Render a locally selected PDF with PDF.js, page navigation, and zoom.
+- [x] Add in-memory freehand annotations with undo and export a copy using pdf-lib.
+- [x] Configure static export for GitHub Pages.
+- [x] Add a GitHub Actions Pages deployment workflow.
+- [x] Preserve the source requirements PDF and existing repository documentation.
 
-## Current working scope
+## Current limits
 
-- [x] Responsive public website and mobile navigation.
-- [x] Light/dark theme preference.
-- [x] Search/filter of 41 requirement sections and links to source pages.
-- [x] Choose/drop PDF preview up to 25 MiB, with extension, size, and leading signature checks.
-- [x] Close/replace cleanup of temporary preview Blob URLs.
-- [x] Keyboard shortcuts: `/`, Ctrl/Cmd+O, and Escape for mobile menu.
-- [ ] Full PDF viewer, editing, page operations, and annotations.
-- [ ] Conversion, OCR, security processing, and backend features.
-- [ ] AI, student, India-specific, cloud, collaboration, and business features.
-- [ ] Cross-browser, assistive-technology, and production security testing.
+- [ ] Full PDF viewing, editing, page management, forms, signatures, and annotations beyond freehand drawing.
+- [ ] PostgreSQL/Prisma schema and migrations, Redis/BullMQ, and persistent account data.
+- [ ] Authentication, private storage, malware scanning, document sanitization, and recovery.
+- [ ] Conversion, OCR, AI, student, India-specific, cloud, collaboration, and billing features.
+- [ ] Switch the repository's Pages source from branch publishing to GitHub Actions.
+- [ ] Node.js backend, database, authentication, and server-dependent requirements.
+- [ ] Cross-browser, assistive-technology, performance, and production security testing.
 
-See [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md) for section-level statuses and current limits. A catalog entry does not indicate the feature works.
+See [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md) for the full 41-section status inventory.

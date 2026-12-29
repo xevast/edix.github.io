@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- Add the user-supplied EDIX by XEVAST logo and refresh the website with a red/black visual identity.
-- Include the supplied 41-section, 866-requirement feature list in the repository.
-- Add a searchable, level-filtered roadmap with per-section counts and links to the source PDF.
-- Keep roadmap capabilities explicitly separate from the available local PDF preview.
-- Document that the current delivery is static HTML/CSS/JavaScript with no backend or PDF editing service.
+- Migrate the active application to Next.js App Router, React, TypeScript, and Tailwind CSS.
+- Add a browser-based PDF workspace with PDF.js rendering, page navigation, and zoom.
+- Add freehand annotations, per-page undo, and local annotated-PDF export with pdf-lib.
+- Configure static export and an automated GitHub Pages deployment workflow.
+- Preserve the source requirements PDF and update architecture, deployment, testing, security, and feature-status documentation.
+- Keep incomplete requirements marked as roadmap work; this milestone does not implement the full 866-feature specification.

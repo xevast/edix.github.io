@@ -1,32 +1,35 @@
 # Architecture
 
-## Current delivery
+## Current application
 
-The current release is a static website made from `index.html`, `styles.css`, and `script.js`. GitHub Pages serves the repository root; no framework build, application server, database, or installation is required.
+The application is a Next.js App Router project exported as static files for GitHub Pages. PDF processing runs in the browser.
 
-| Layer | Technology | Reason |
+| Layer | Technology | Current responsibility |
 | --- | --- | --- |
-| Page structure | Semantic HTML5 | Direct browser and GitHub Pages support, with accessible landmarks and native disclosure controls. |
-| Presentation | CSS | Responsive red/black identity, design tokens, theme variants, and reduced-motion support without a CSS build. |
-| Interactions | Vanilla JavaScript | Theme, responsive navigation, searchable 41-section roadmap, keyboard shortcuts, and local preview without a framework runtime. |
-| Logo | `assets/edix.jpeg` | User-supplied EDIX by XEVAST artwork, used in the header, hero, and footer. |
-| PDF requirements | `docs/requirements/PDF_Editor_App_Complete_Features_List.pdf` | Source of truth for the 41 sections and 866 listed requirements. |
-| PDF preview | Browser PDF viewer + Blob URL | Allows local preview without sending the selected file to an EDIX server. It is not PDF editing or full document validation. |
-| Hosting | GitHub Pages, branch source `main` / root | Serves the committed static files directly. |
+| Web application | Next.js 16 App Router | Static home page and editor route. |
+| UI | React 19, TypeScript, Tailwind CSS 4, custom CSS | Responsive pages and accessible editor controls. |
+| Editor state | Zustand | Current document metadata, page, zoom, and in-memory annotations. |
+| PDF viewer | PDF.js | Parse and render locally selected PDF pages. |
+| PDF output | pdf-lib | Embed freehand strokes into a new local PDF copy. |
+| Icons | Lucide React | Interface controls and feature illustrations. |
+| Source requirements | Supplied PDF in `docs/requirements/` | Source of truth for 41 sections and 866 requirements. |
+| Hosting | GitHub Pages | GitHub Actions builds the static export and publishes it to `/edix.github.io/`. |
 
-## Runtime boundaries
+## Current data flow
 
 ```text
 Browser
-  ├── index.html + styles.css + script.js
-  ├── Theme preference in localStorage
-  ├── In-memory section catalog for search/filter
-  └── User-selected PDF → basic checks → temporary Blob URL → browser PDF viewer
+  ├── Next.js routes: / and /editor
+  ├── Local PDF file → PDF.js → rendered page canvas
+  ├── Freehand annotations → in-memory Zustand state
+  └── Original PDF + annotations → pdf-lib → downloaded PDF copy
 
-GitHub Pages serves static assets only.
-No upload API, account system, database, worker, remote PDF processor, AI provider, or payment service is present.
+GitHub Pages
+  └── Static export from Next.js, deployed by GitHub Actions
 ```
 
-The preview checks the `.pdf` extension, maximum 25 MiB, non-empty file, and leading `%PDF-` signature. These checks do not prove that the document is safe or fully parseable. The browser's own PDF viewer handles rendering.
+PDF bytes are read into browser memory only. The client checks file extension, size, and leading signature before PDF.js parses the file. Those checks do not prove that a document is safe or fully valid. The app does not persist PDFs or annotations.
 
-The selected user preference is the theme. PDF data is not persisted by this page. Future editing, OCR, conversion, AI, authentication, and cloud features need separately designed processing and security boundaries, requirements-based acceptance tests, and explicit status tracking before being offered as working tools.
+## Planned backend work
+
+PostgreSQL/Prisma, Redis/BullMQ, user authentication, private object storage, server-side conversion/OCR, AI integrations, collaboration, and billing are not connected in this milestone. They require a separate Node.js backend, data models, authorization boundaries, secrets management, service-specific security controls, migrations, and acceptance tests.

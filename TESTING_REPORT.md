@@ -1,29 +1,23 @@
 # Testing report
 
-## Checks for the current redesign
+## Static GitHub Pages milestone
 
 | Check | Result |
 | --- | --- |
-| Plain HTML/CSS/JavaScript with no build | Passed; no framework or build step is used. |
-| JavaScript syntax (`node --check`) | Passed. |
-| HTML parsing | Passed with Python `HTMLParser`. |
-| Whitespace/error check (`git diff --check`) | Passed. |
-| Local HTTP serving | Passed; page, CSS, JS, favicon, logo, and source PDF all returned HTTP 200. |
-| Logo and source PDF included | Passed; both assets load and the logo images have nonzero dimensions. |
-| Feature inventory counts | Passed; 41 section entries sum to 866 and match the page catalog. |
-| Searchable feature catalog and level filter | Passed; “OCR” returns Scanning & OCR, Level 9 returns four sections, and reset restores all 41. |
-| Local navigation links | Passed; no broken in-page anchors found. |
-| Theme toggle | Passed; theme updates and the selected value is written to browser storage. |
-| Mobile navigation and keyboard shortcut | Passed; menu opens/closes correctly and `/` focuses feature search. |
-| Valid local PDF preview and close cleanup | Passed with the supplied requirements PDF; preview uses Blob URLs, then close restores the upload panel. |
-| Invalid signature, wrong extension, empty file, and >25 MiB rejection | Passed with visible error messages. |
-| PDF data network requests | Passed; no non-static network request was observed during preview. |
-| Console errors | Passed; zero console errors. |
-| Responsive viewport widths 360, 390, 768, 1024, 1440, 1920 | Passed; no horizontal overflow at any tested width. |
-| Cross-browser and assistive-technology testing | Not run. |
-| GitHub Pages build | Passed; Pages reports `built` for commit `e87883491a94f7b6334ab96b9c326a3ab9952c32`. |
-| Direct public URL check | Blocked in this environment by DNS resolution (`Could not resolve host: xevast.github.io`); the Pages build itself succeeded. |
+| Clean dependency install (`npm ci`) | Passed; npm reported 0 vulnerabilities. npm also notes that the selected ESLint 9 release is deprecated. |
+| Dependency audit (`npm audit`) | Passed; 0 vulnerabilities reported. |
+| TypeScript (`npm run typecheck`) | Passed. |
+| ESLint (`npm run lint`) | Passed. |
+| Static production build | Passed with `NEXT_PUBLIC_BASE_PATH=/edix.github.io`; output includes the home page and `/editor/`. |
+| Base-path asset URLs | Passed; HTML references `/edix.github.io/` links, logo, favicon, CSS, JavaScript, and requirements PDF. |
+| Local Pages-path HTTP smoke test | Passed; home, editor, favicon, logo, and requirements PDF returned HTTP 200 from a static file server mounted at `/edix.github.io/`. |
+| Feature catalog | Passed; 41 sections/866 requirements render, OCR search returns one section, and Level 9 filter returns four. |
+| Browser PDF loading | Passed with the supplied requirements PDF; PDF.js rendered 13 pages and page navigation updated the active page. |
+| Annotation, undo, and export | Passed in the static build; undo removed a stroke and the exported PDF remained valid with 13 pages and embedded annotation streams. |
+| Browser console | Passed; zero console errors during the static export test. |
+| Responsive overflow | Passed at 360, 768, and 1440 px for the editor; 360 px for the home page. |
+| Invalid PDF and size-boundary cases | Not yet verified in the Next.js editor. |
+| Full viewport matrix, cross-browser, and assistive-technology testing | Not run. |
+| GitHub Actions deployment | Not run yet; Pages source still needs to be switched from branch publishing to GitHub Actions. |
 
-## Scope note
-
-The current release is a static website with a limited local PDF preview. It is not a full editor or PDF processing service. Security, conversion, OCR, backend, AI, account, and collaboration tests cannot pass until those capabilities are implemented. The PDF preview checks only the file extension, size, and leading signature; this is not malware scanning or full PDF validation.
+The source requirements document remains the master specification; no full feature section is marked complete. The dedicated GitHub advisory-database and coordinated security-validation tools were not available in this session.
