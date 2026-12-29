@@ -16,6 +16,8 @@
 | Drag-and-drop preview | Passed with a valid PDF fixture |
 | Close cleanup | Passed; preview and links clear and the temporary Blob URL is revoked |
 | PDF data network requests | Passed; no upload/API request observed. The browser PDF viewer made only its local extension requests. |
+| GitHub Pages build | Passed; the Pages API reports `built` for commit `8b1b068`. |
+| Direct public URL check | Blocked in this environment by DNS resolution (`ERR_NAME_NOT_RESOLVED`); the Pages build itself succeeded. |
 | Cross-browser and assistive-technology testing | Not run |
 
 The cleanup test intentionally fetched a revoked Blob URL and produced the expected browser `ERR_FILE_NOT_FOUND` console entry; normal page loads produced no console errors. The full source feature inventory is blocked because the referenced PDF was not supplied. OCR, editing, conversion, authentication, cloud, AI, and payment tests are not applicable until those features exist.

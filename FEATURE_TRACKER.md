@@ -81,7 +81,7 @@ These are high-level requirements visible in the prompt, not a substitute for th
 - **Security:** No document upload or server storage.
 - **Tests and results:** Browser render, theme/navigation, and six requested responsive widths passed; normal load had no console errors.
 - **Status:** Tested
-- **Remaining work:** Complete accessibility/cross-browser review and verify Pages deployment.
+- **Remaining work:** Complete accessibility and cross-browser review.
 
 ### PDF-LOCAL-PREVIEW — Local PDF preview
 

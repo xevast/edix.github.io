@@ -17,6 +17,7 @@
 - [x] PDF extension, 25 MB size, and leading signature checks
 - [x] Complete local preview, error-state, theme, navigation, and responsive tests
 - [x] Confirm GitHub Pages is configured for the `main` branch root
+- [x] Confirm GitHub Pages reports a successful build for the current commit
 - [ ] Build public tool pages as their real functionality becomes available
 
 The original PDF's 41 sections/866+ features are **Blocked** until the source PDF is provided; see `FEATURE_TRACKER.md`.
