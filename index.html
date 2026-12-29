@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="A browser-first PDF website with private local preview and a growing toolkit.">
+    <meta property="og:title" content="EDIX PDF — Your documents, in good hands">
+    <meta property="og:description" content="Preview PDFs in your browser and follow the roadmap for upcoming document tools.">
+    <meta property="og:type" content="website">
+    <title>EDIX PDF — Your documents, in good hands</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#home" aria-label="EDIX PDF home">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span>EDIX <strong>PDF</strong></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="#tools">Tools</a>
+          <a href="#why-edix">Why EDIX</a>
+          <a href="#security">Privacy</a>
+          <a href="#pricing">Plans</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          </button>
+          <a class="button button-small button-dark" href="#workspace">Preview a PDF <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A calmer way to work with PDFs</p>
+            <h1>Your documents,<br>in <span>good hands.</span></h1>
+            <p class="hero-lede">Open a PDF right here in your browser. Your file stays on your device while you preview it—no account, no upload, no fuss.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#workspace">Preview a PDF <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#tools">Explore the toolkit <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-note">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.3 3.2 5v4.7c0 4 2.8 6.7 6.8 8 4-1.3 6.8-4 6.8-8V5L10 2.3Z"></path><path d="m7.2 10 1.8 1.8 3.8-4"></path></svg>
+              <span>Preview happens locally in your browser.</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="floating-chip chip-one"><span class="chip-dot"></span> On your device</div>
+            <div class="floating-chip chip-two"><span class="chip-check">✓</span> Private preview</div>
+            <div class="paper-stack">
+              <div class="paper paper-back"></div>
+              <div class="paper paper-front">
+                <div class="paper-top"><span class="paper-logo">E</span><span class="paper-lines"><i></i><i></i></span></div>
+                <div class="paper-title"></div>
+                <div class="paper-line wide"></div><div class="paper-line"></div><div class="paper-line medium"></div>
+                <div class="paper-highlight"><i></i><i></i><i></i></div>
+                <div class="paper-line wide"></div><div class="paper-line medium"></div><div class="paper-line"></div>
+                <div class="paper-sign"></div>
+              </div>
+            </div>
+            <div class="hero-orb"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace-section section" id="workspace">
+        <div class="container">
+          <div class="section-heading section-heading-center">
+            <p class="eyebrow">Start with a local preview</p>
+            <h2>Take a look inside your PDF.</h2>
+            <p>Choose a PDF to preview it using your browser’s built-in viewer. The file is not sent to EDIX.</p>
+          </div>
+          <div class="workspace-card">
+            <div class="upload-panel" id="drop-zone">
+              <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M8 3.5h10l7 7v17a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 7 27.5v-22A2 2 0 0 1 9 3.5Z"></path><path d="M18 3.5v7h7M16 23V14m0 0-3.5 3.5M16 14l3.5 3.5"></path></svg>
+              </div>
+              <h3>Drop your PDF here</h3>
+              <p>or choose a file from your device</p>
+              <input class="visually-hidden" id="pdf-file" type="file" accept=".pdf,application/pdf" aria-hidden="true" tabindex="-1">
+              <button class="button button-primary" id="choose-pdf" type="button">Choose PDF</button>
+              <p class="upload-limit">PDF files only · Up to 25 MB · Stays on this device</p>
+              <p class="file-status" id="file-status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="preview-panel" id="preview-panel" hidden>
+              <div class="preview-toolbar">
+                <div class="preview-file">
+                  <span class="pdf-badge">PDF</span>
+                  <span class="preview-filename" id="preview-filename"></span>
+                </div>
+                <div class="preview-actions">
+                  <a class="button button-outline button-small" id="open-pdf" href="#" target="_blank" rel="noopener noreferrer">Open separately</a>
+                  <button class="button button-quiet button-small" id="clear-pdf" type="button">Close</button>
+                </div>
+              </div>
+              <iframe class="pdf-frame" id="pdf-frame" title="Local PDF preview"></iframe>
+              <p class="preview-note">This is a preview only, not PDF editing. Your selected file stays in this browser session.</p>
+            </div>
+            <div class="workspace-foot"><span class="lock-mark" aria-hidden="true">⌑</span> Nothing is uploaded or stored by this page.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tools-section section" id="tools">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">A useful toolkit, growing thoughtfully</p>
+            <h2>PDF work, made simpler.</h2>
+            <p>Local preview is available now. Other tools will appear here only when they’re ready to use.</p>
+          </div>
+          <div class="tools-grid">
+            <article class="tool-card tool-card-featured">
+              <div class="tool-card-top"><span class="tool-icon icon-indigo">↗</span><span class="status status-live">Available</span></div>
+              <h3>Preview a PDF</h3>
+              <p>Open a PDF from your device in your browser. Your document stays local.</p>
+              <a class="tool-link" href="#workspace">Choose a PDF <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="tool-card">
+              <div class="tool-card-top"><span class="tool-icon icon-coral">✎</span><span class="status status-planned">In development</span></div>
+              <h3>Edit and annotate</h3>
+              <p>Text, highlights, drawings, and signatures in one focused workspace.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-card-top"><span class="tool-icon icon-blue">▤</span><span class="status status-planned">Planned</span></div>
+              <h3>Organize pages</h3>
+              <p>Merge, split, rotate, reorder, and manage pages with confidence.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-card-top"><span class="tool-icon icon-amber">⇄</span><span class="status status-planned">Planned</span></div>
+              <h3>Convert files</h3>
+              <p>Move between PDF, office documents, and image formats.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-card-top"><span class="tool-icon icon-green">⌕</span><span class="status status-planned">Planned</span></div>
+              <h3>Search scanned PDFs</h3>
+              <p>OCR and scanning tools to make document text easier to find.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-card-top"><span class="tool-icon icon-violet">✦</span><span class="status status-planned">Planned</span></div>
+              <h3>Study and AI tools</h3>
+              <p>Summaries, notes, quizzes, and other assisted document workflows.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-section section" id="why-edix">
+        <div class="container">
+          <div class="section-heading section-heading-center">
+            <p class="eyebrow">Made for real document work</p>
+            <h2>Simple to start. Thoughtful by design.</h2>
+          </div>
+          <div class="principles-grid">
+            <article class="principle"><span class="principle-number">01</span><h3>Browser first</h3><p>Use the website on a desktop or mobile browser. No native app installation is required.</p></article>
+            <article class="principle"><span class="principle-number">02</span><h3>Privacy in practice</h3><p>The preview flow uses a local file URL and makes no upload request to a server.</p></article>
+            <article class="principle"><span class="principle-number">03</span><h3>Clear about what works</h3><p>Available and planned tools are labeled honestly. No inactive editor controls pretending to work.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="security-section section" id="security">
+        <div class="container security-inner">
+          <div class="security-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 4 7 11v12c0 10 7 17 17 21 10-4 17-11 17-21V11L24 4Z"></path><path d="m17 24 5 5 10-11"></path></svg>
+          </div>
+          <div class="security-copy">
+            <p class="eyebrow">Private by default</p>
+            <h2>Your files stay yours.</h2>
+            <p>For local preview, the page reads the PDF signature in your browser and opens a temporary object URL. It does not upload the file. Close the preview to release that URL.</p>
+          </div>
+          <a class="button button-light" href="#workspace">Try local preview <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="pricing-section section" id="pricing">
+        <div class="container pricing-inner">
+          <div>
+            <p class="eyebrow">Plans that fit the work</p>
+            <h2>Fair pricing, when the tools are ready.</h2>
+            <p>Free, Pro, Premium, Student, Business, and Enterprise options are planned. No subscriptions are being sold yet, and prices are not advertised.</p>
+          </div>
+          <div class="plan-list" aria-label="Planned subscription plans">
+            <span>Free <small>planned</small></span><span>Pro <small>planned</small></span><span>Premium <small>planned</small></span>
+            <span>Student <small>planned</small></span><span>Business <small>planned</small></span><span>Enterprise <small>planned</small></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section section" id="faq">
+        <div class="container faq-grid">
+          <div class="section-heading">
+            <p class="eyebrow">Good to know</p>
+            <h2>Questions, answered.</h2>
+            <p>We’ll keep this page updated as more tools become available.</p>
+          </div>
+          <div class="faq-list">
+            <details open>
+              <summary>Does EDIX upload or store my PDF?<span aria-hidden="true"></span></summary>
+              <p>No. The current preview flow reads the file in your browser and displays a temporary local object URL. Nothing is sent to EDIX.</p>
+            </details>
+            <details>
+              <summary>Can I edit a PDF here today?<span aria-hidden="true"></span></summary>
+              <p>Not yet. The page currently provides local preview only. Editing tools are in development and will be marked available when they work end to end.</p>
+            </details>
+            <details>
+              <summary>Is this a mobile app?<span aria-hidden="true"></span></summary>
+              <p>No. EDIX PDF is a website for modern desktop and mobile browsers. Native Android and iOS apps are not part of this release.</p>
+            </details>
+            <details>
+              <summary>What is the preview file limit?<span aria-hidden="true"></span></summary>
+              <p>The current browser preview accepts PDF files up to 25 MB. Your browser must support PDF viewing to display the document inline.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">E</span><span>EDIX <strong>PDF</strong></span></a>
+        <p>Browser-based PDF tools, built in the open and shipped in stages.</p>
+        <a class="footer-top" href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

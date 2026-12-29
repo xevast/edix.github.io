@@ -1,28 +1,5 @@
 # API documentation
 
-Base path: `/api/v1`. The API uses JSON for control-plane requests; future document content uploads should use bounded multipart or direct-to-private-storage flows rather than embedding large files in JSON.
+The current website is static and exposes **no API endpoints**. GitHub Pages serves `index.html`, `styles.css`, and `script.js`. The local PDF preview uses browser file APIs and a temporary Blob URL; it sends no network request with the PDF contents.
 
-## Implemented
-
-### `GET /api/v1/health`
-
-Liveness endpoint for the web process. It does not probe PostgreSQL, Redis, object storage, or processing workers.
-
-Success (`200`):
-
-```json
-{
-  "status": "ok",
-  "service": "edix-pdf-web",
-  "version": "0.1.0",
-  "timestamp": "2026-01-01T00:00:00.000Z"
-}
-```
-
-Response headers include `Cache-Control: no-store`.
-
-## Planned API groups
-
-Authentication, document management, processing jobs, projects/folders, sharing, annotations, account/billing, admin, and AI endpoints are not implemented. Define request/response schemas, auth requirements, rate limits, file-size constraints, and error codes before adding each group. Do not treat this list as a promise of completed functionality.
-
-All document endpoints must verify ownership or explicit permissions server-side. Private document download links must be short-lived and scoped. Password-protected PDFs must require the user's password; unauthorized password bypass is out of scope.
+Authentication, document storage, PDF processing, OCR, conversion, collaboration, AI, and billing APIs are not implemented. Do not treat the static preview as a backend or a full PDF editor.

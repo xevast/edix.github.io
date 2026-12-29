@@ -60,7 +60,7 @@ These are high-level requirements visible in the prompt, not a substitute for th
 
 | Module | Known scope | Phase |
 | --- | --- | --- |
-| Web foundation and design | Next.js website, responsive interface, themes, accessibility, SEO, public pages | 1–2 |
+| Web foundation and design | Plain HTML/CSS/JavaScript website, responsive interface, themes, accessibility, SEO, public pages | 1–2 |
 | User workspace | Registration, authentication, user dashboard, document/folder/project management, preferences | 3 |
 | PDF viewer and editor | Rendering, navigation, search, thumbnails, bookmarks, text/images, annotations, drawing, signatures, undo/redo | 4–5 |
 | PDF management and conversion | Merge, split, compression, rotate, crop, watermark, protection, page management, office/image conversion, batch jobs | 6–7 |
@@ -68,25 +68,38 @@ These are high-level requirements visible in the prompt, not a substitute for th
 | AI and productivity | Chat, summary, translation, generation, correction, rewriting, extraction, study tools, analysis, voice, citations | 9 |
 | India-specific utilities | Aadhaar masking, PAN, exam forms, language/date support, GST invoices, templates, WhatsApp, offline-first | 9 |
 | Collaboration and business | Sharing, cloud sync, real-time collaboration, e-sign, subscriptions, payments, admin | 10 |
-| Verification and delivery | Unit/integration/API/E2E/security/performance/responsive/accessibility testing, CI/CD, Docker, deployment | 11 |
+| Verification and delivery | Browser, security, performance, responsive/accessibility testing, static hosting, CI/CD, deployment | 11 |
 
 ### PUB-HOME — Public homepage
 
 - **Module / phase:** Web foundation and design / Phase 2
-- **Description and UI:** Public website homepage with responsive navigation, hero, workspace concept illustration, tool roadmap, privacy section, planned pricing tiers, FAQ, and footer.
-- **Frontend:** Server-rendered Next.js page in `src/app/page.tsx`, styled with Tailwind CSS and system fonts.
-- **Backend / API / database:** None required for this static page.
-- **Libraries and dependencies:** Next.js, React, Tailwind CSS; no additional UI dependency.
-- **Validation and error handling:** Static content and in-page anchor targets; no document upload, processing, or unsupported interactive controls are exposed.
-- **Security:** No document data or user input is collected.
-- **Tests and results:** Production build and lint passed; browser render has no console errors; no horizontal overflow at 360, 390, 768, 1024, 1440, and 1920 CSS-pixel widths.
+- **Description and UI:** Public website homepage with responsive navigation, hero, local preview, tool roadmap, privacy section, planned pricing tiers, FAQ, and footer.
+- **Frontend:** `index.html`, `styles.css`, and `script.js`; no framework or build step.
+- **Backend / API / database:** None; pages are static.
+- **Libraries and dependencies:** Browser-native HTML, CSS, and JavaScript APIs only.
+- **Validation and error handling:** Static in-page anchors; upload control opens a local preview only and rejects unsupported files.
+- **Security:** No document upload or server storage.
+- **Tests and results:** Browser render, theme/navigation, and six requested responsive widths passed; normal load had no console errors.
 - **Status:** Tested
-- **Remaining work:** Complete the other public routes, accessibility/cross-browser review, and full SEO foundation.
+- **Remaining work:** Complete accessibility/cross-browser review and verify Pages deployment.
+
+### PDF-LOCAL-PREVIEW — Local PDF preview
+
+- **Module / phase:** Basic PDF features / Phase 4
+- **Description and UI:** Choose or drop a PDF and preview it with the browser's built-in PDF viewer.
+- **Frontend:** Browser file input, extension/size/signature checks, temporary Blob URL, iframe preview, open-in-new-tab, and close action in `script.js`.
+- **Backend / API / database:** None; file bytes remain in the browser.
+- **Libraries and dependencies:** No external library.
+- **Validation and error handling:** `.pdf` extension, non-empty file, maximum 25 MB, and `%PDF-` prefix; visible error status and cleanup when closed/replaced/unloaded.
+- **Security:** No network upload; no claim that signature checking is malware scanning or full PDF validation.
+- **Tests and results:** Valid one-page fixture previewed; invalid signature, wrong extension, empty file, and >25 MB files rejected; drag/drop works; no upload request observed; close clears and revokes Blob URL.
+- **Status:** Tested
+- **Remaining work:** Review browser PDF-viewer compatibility across target browsers.
 
 ## Phase plan
 
-1. Architecture and setup — complete.
-2. Website UI/UX and public pages — current.
+1. Static website foundation — complete.
+2. Website UI/UX and local PDF preview — current.
 3. Dashboard and accounts.
 4. PDF viewer.
 5. Core editing.

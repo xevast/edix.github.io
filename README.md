@@ -1,55 +1,27 @@
 # EDIX PDF
 
-Browser-based PDF website. The current source includes the public homepage and Phase 1 foundations: a Next.js website, versioned REST API entry point, PostgreSQL/Prisma schema, local PostgreSQL and Redis services, and project documentation. No native mobile application is part of this project. The full feature inventory remains blocked until `PDF_Editor_App_Complete_Features_List.pdf` is supplied.
+Plain HTML, CSS, and JavaScript website. No Node.js, build step, framework, or database is required to run the public site.
 
-## Requirements
-
-- Node.js 26+
-- npm 11+
-- Docker Engine with Docker Compose
-
-## Local setup
+## Run locally
 
 ```bash
-cp .env.example .env
-docker compose up -d postgres redis
-npm ci
-npm run db:generate
-npm run dev
+python3 -m http.server 8080
 ```
 
-Open `http://localhost:3000`. The liveness endpoint is `GET /api/v1/health`. It reports that the web process is running; it does not claim that PostgreSQL, Redis, or PDF processing is ready.
+Open `http://localhost:8080`. You can also open `index.html` directly, but a local HTTP server behaves more like the live website.
 
-The database schema is a foundation only. Create and review a migration before using it with data:
+## What works now
 
-```bash
-npm run db:migrate
-```
+- Responsive public website with mobile navigation and light/dark theme toggle.
+- Local PDF preview: choose or drop a PDF (up to 25 MB). The page checks its extension and `%PDF-` signature, then previews it with the browser's built-in PDF viewer.
+- The PDF is never sent to a server. Closing the preview releases its temporary object URL.
 
-## Commands
+This is a PDF preview, not a PDF editor. Other tool cards are clearly marked as planned or in development.
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the local website |
-| `npm run lint` | Run ESLint |
-| `npm run build` | Create the production web build |
-| `npm run db:generate` | Generate the Prisma client |
-| `npm run db:migrate` | Apply development migrations |
-| `npm run db:studio` | Open Prisma Studio |
-| `docker compose up -d postgres redis` | Start local infrastructure |
+## Live on GitHub Pages
 
-Development credentials in `.env.example` are local-only. Replace them with managed secrets and configure TLS, backups, private storage, and network restrictions before deployment.
+GitHub Pages is already configured to publish the repository root from `main`. Push changes to `main`; the live site is `https://xevast.github.io/edix.github.io/`.
 
-## Architecture and status
+## Project status
 
-- [Architecture](ARCHITECTURE.md)
-- [Feature tracker](FEATURE_TRACKER.md)
-- [Development progress](DEVELOPMENT_PROGRESS.md)
-- [API documentation](API_DOCUMENTATION.md)
-- [Database schema](DATABASE_SCHEMA.md)
-- [Security checklist](SECURITY_CHECKLIST.md)
-- [Testing report](TESTING_REPORT.md)
-- [Deployment guide](DEPLOYMENT_GUIDE.md)
-- [Changelog](CHANGELOG.md)
-
-No PDF editing, authentication, OCR, conversion, AI, payments, or collaboration feature is represented as implemented in this foundation.
+See [development progress](DEVELOPMENT_PROGRESS.md), [feature tracker](FEATURE_TRACKER.md), [security checklist](SECURITY_CHECKLIST.md), and [testing report](TESTING_REPORT.md). The referenced `PDF_Editor_App_Complete_Features_List.pdf` has not been supplied, so its complete 41-section/866+ feature inventory remains blocked.

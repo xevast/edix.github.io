@@ -1,49 +1,29 @@
 # Architecture
 
-## Current milestone
+## Current delivery
 
-Phase 1 foundation for a browser-only PDF platform. The project is an empty-repository bootstrap; no editor or processing feature is claimed as implemented. The cited PDF feature source was not supplied, so its complete inventory remains blocked (see `FEATURE_TRACKER.md`).
+The live website is a static, browser-native site made from `index.html`, `styles.css`, and `script.js`. GitHub Pages serves these files directly from the repository root; no framework build, server, database, or installation is required.
 
-## Decisions
-
-| Area | Choice | Reason |
+| Layer | Technology | Reason |
 | --- | --- | --- |
-| Website and REST API | Next.js App Router, React, TypeScript, Route Handlers | One deployable browser website with server-rendered public pages and typed, versioned HTTP endpoints reusable by future clients. A separate Express service is unnecessary until independent scaling or worker isolation is required. |
-| Styling | Tailwind CSS | Consistent responsive utility styling without a second component framework. |
-| Client state | Zustand (planned) | Small state store for editor and workspace state; add when those flows are implemented. |
-| Input validation | Zod | Shared runtime validation for HTTP inputs and environment configuration. |
-| Relational data | PostgreSQL + Prisma | Durable relational model, migration workflow, typed access, and constraints for users, documents, permissions, and history. |
-| Cache and queues | Redis + BullMQ (planned) | Redis supports transient coordination and BullMQ supports retryable long-running processing outside request handlers. |
-| PDF viewer and editing | PDF.js + pdf-lib; Konva.js (planned) | PDF.js is suited to browser rendering; pdf-lib covers document manipulation; a canvas layer supports interactive annotations. Advanced editing must be verified against requirements before choosing implementation details. |
-| OCR and conversions | Tesseract, LibreOffice, ImageMagick, PDFium/MuPDF (planned) | Mature processing tools for OCR, office conversion, image operations, and PDF operations. They should run in isolated workers, not in the web request process. |
-| Storage | Local development storage; private S3-compatible storage (planned) | Keeps local setup simple while allowing private object storage and expiring access URLs in production. |
-| Infrastructure | Docker Compose for local PostgreSQL/Redis; GitHub Actions for checks | Reproducible local services and automated build/lint checks. |
-| Observability | Sentry or equivalent (planned) | Error and performance telemetry after deployment requirements and privacy policy are established. |
+| Page structure | Semantic HTML5 | Directly served by browsers and GitHub Pages, with accessible landmarks and native FAQ disclosure widgets. |
+| Presentation | CSS | Responsive layout, design tokens, light/dark theme variables, reduced-motion support, and no CSS build dependency. |
+| Interactions | Vanilla JavaScript | Mobile menu, theme preference, drag/drop, PDF signature/size checks, and local preview without a framework runtime. |
+| PDF preview | Browser PDF viewer + Blob URL | Allows preview without sending the selected file to a server. It is not PDF editing or full document validation. |
+| Hosting | GitHub Pages, branch source `main` / root | Serves the committed static files directly; no deployment build is needed. |
 
-The full runtime dependency set is intentionally staged: only packages needed by Phase 1 are installed. Browser PDF, AI, OCR, payment, and cloud-provider packages are not added before their features and security boundaries are designed.
-
-## Website boundaries
+## Runtime boundaries
 
 ```text
 Browser
-  └── Next.js public pages, dashboard, editor UI
-       └── /api/v1 REST Route Handlers
-            ├── PostgreSQL via Prisma
-            ├── Redis/BullMQ (later, for queued work)
-            └── Private object storage (later)
+  ├── index.html + styles.css + script.js
+  ├── Theme preference in localStorage
+  └── User-selected PDF → signature check → temporary Blob URL → browser PDF viewer
 
-Isolated processing workers (planned)
-  ├── PDF rendering/manipulation
-  ├── OCR/conversion
-  └── optional AI provider adapters
+GitHub Pages serves static assets only.
+No upload API, account system, database, worker, or remote PDF processor is present.
 ```
 
-Never run untrusted PDF parsing or office conversion in a privileged web process. Future mobile clients may consume `/api/v1` without sharing frontend implementation.
+The preview validates the `.pdf` extension, 25 MB size limit, and leading `%PDF-` signature. That is a basic file gate, not a guarantee that the document is safe or fully parseable. The browser's own PDF viewer handles rendering.
 
-## Phase 1 acceptance
-
-- Next.js + TypeScript + Tailwind app installs, lints, and builds.
-- PostgreSQL/Redis local services are documented and defined.
-- Prisma schema includes the requested initial entity set and can generate a client.
-- Health endpoint is versioned and accurately documented as liveness-only.
-- Feature source gap and non-implemented features are explicit.
+Any future editing, OCR, conversion, AI, authentication, and cloud feature must have a separately designed backend/security boundary and explicit tests. The full source requirements remain blocked because the referenced PDF was not supplied.

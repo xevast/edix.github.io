@@ -2,8 +2,7 @@
 
 ## Unreleased
 
-- Initialize the Next.js, React, TypeScript, and Tailwind website.
-- Add a responsive public website homepage with transparent tool status, privacy messaging, planned pricing tiers, and FAQ; no native app or fake upload flow.
-- Add Prisma/PostgreSQL foundation, initial domain schema, local PostgreSQL/Redis Compose services, and versioned health endpoint.
-- Document architecture, API boundary, database, security, testing, and deployment status.
-- Mark the source feature inventory blocked because the cited PDF was not supplied.
+- Replace the framework scaffold with a plain HTML, CSS, and JavaScript website for direct browser hosting.
+- Add responsive navigation, light/dark theme, and a local-only PDF preview with basic file checks.
+- Use the repository's existing GitHub Pages branch-root publishing configuration and document deployment.
+- Keep the cited 41-section/866+ feature inventory marked blocked until its PDF is supplied.

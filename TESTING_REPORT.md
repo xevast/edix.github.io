@@ -1,24 +1,21 @@
 # Testing report
 
-## Phase 1 status
-
-No feature-level PDF, authentication, database-operation, OCR, security, responsive, or end-to-end tests exist yet. The initial acceptance checks are dependency audit, lint, production build, Prisma schema/client generation, and local API liveness.
+## Static website checks
 
 | Check | Result |
 | --- | --- |
-| Feature specification completeness | Blocked: cited PDF missing |
-| Dependency audit (`npm audit --audit-level=high`) | Passed; 0 vulnerabilities reported |
-| Prisma client generation and schema validation | Passed |
-| PostgreSQL migration execution | Passed against temporary PostgreSQL 17 container |
-| Redis availability | Passed; `redis-cli ping` returned `PONG` |
-| ESLint | Passed |
-| Next.js production build | Passed |
-| Production health endpoint | Passed; `GET /api/v1/health` returned HTTP 200 JSON |
-| Public homepage render | Passed in browser; no console errors |
-| Homepage horizontal overflow | Passed at 360, 390, 768, 1024, 1440, and 1920 CSS-pixel viewport widths |
-| PDF corpus coverage | Not run; processing is not implemented |
-| Responsive viewport matrix | Not run; product UI is not implemented |
-| Automated test suite | Not implemented |
-| Docker Compose command | Not run; Compose CLI is unavailable in the session |
+| Plain HTML/CSS/JS (no framework or build step) | Passed; `index.html`, `styles.css`, and `script.js` load directly |
+| Local HTTP serving | Passed; Python HTTP server returned 200 for page, stylesheet, script, and favicon |
+| HTML parsing / JavaScript syntax | Passed; Python `HTMLParser` and `node --check script.js` |
+| Homepage render | Passed in browser; no page-script errors on normal load |
+| Responsive widths 360, 390, 768, 1024, 1440, 1920 | Passed; no horizontal overflow |
+| Theme toggle and persistence | Passed; theme updates and survives reload |
+| Mobile navigation open/close | Passed; `aria-expanded` and visibility update, link closes menu |
+| Valid local PDF preview | Passed with a generated one-page PDF; browser preview uses a Blob URL |
+| Invalid signature, wrong extension, empty file, and >25 MB rejection | Passed; each shows its specific error message |
+| Drag-and-drop preview | Passed with a valid PDF fixture |
+| Close cleanup | Passed; preview and links clear and the temporary Blob URL is revoked |
+| PDF data network requests | Passed; no upload/API request observed. The browser PDF viewer made only its local extension requests. |
+| Cross-browser and assistive-technology testing | Not run |
 
-Record command, environment, result, and follow-up here after each milestone. Do not label a feature Tested or Completed without a passing test for its stated acceptance criteria.
+The cleanup test intentionally fetched a revoked Blob URL and produced the expected browser `ERR_FILE_NOT_FOUND` console entry; normal page loads produced no console errors. The full source feature inventory is blocked because the referenced PDF was not supplied. OCR, editing, conversion, authentication, cloud, AI, and payment tests are not applicable until those features exist.
