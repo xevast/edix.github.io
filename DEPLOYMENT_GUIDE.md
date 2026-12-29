@@ -8,10 +8,10 @@ From the repository root, run:
 python3 -m http.server 8080
 ```
 
-Visit `http://localhost:8080`. No install or build step is required.
+Visit `http://localhost:8080`. No package install or build step is required.
 
 ## GitHub Pages
 
-The repository is already configured to publish the root of `main`. Push changes to `main`, then open `https://xevast.github.io/edix.github.io/`.
+The repository is configured to publish the root of `main`. Push changes to `main`, then open <https://xevast.github.io/edix.github.io/>.
 
-The static website does not need secrets or environment variables. PDF preview is local to each visitor's browser; no server-side PDF editor or API is deployed.
+Static site assets include `index.html`, `styles.css`, `script.js`, `favicon.svg`, `assets/edix.jpeg`, and the source requirements PDF in `docs/requirements/`. There are no deployment secrets or environment variables. PDF preview is local to each visitor's browser; no server-side PDF editor or API is deployed.

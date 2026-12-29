@@ -1,113 +1,70 @@
-# Feature tracker
+# EDIX feature tracker
 
-## Source completeness gate
+## Source of truth
 
-The cited `PDF_Editor_App_Complete_Features_List.pdf` was not present in the workspace or repository. The received text is a master prompt, not the referenced feature-list PDF: it names 41 sections and 866+ individual features, but does not provide their titles or full descriptions. Per user direction, the complete source inventory is **Blocked**. The placeholders below preserve all 41 source slots without inventing feature names. Replace them with exact extracted section and feature IDs once the PDF is supplied.
+The supplied `PDF_Editor_App_Complete_Features_List.pdf` is included at [`docs/requirements/PDF_Editor_App_Complete_Features_List.pdf`](docs/requirements/PDF_Editor_App_Complete_Features_List.pdf). It lists 41 sections and **866 individual requirements**. The website's searchable feature directory includes every section, the source feature count, level, and the PDF page reference. Individual feature names and acceptance criteria remain in the source PDF; this section-level tracker does not imply that every listed requirement has been implemented.
 
-For any feature eventually added, record its UI, frontend/backend implementation, API, database, libraries, dependencies, input validation, error behavior, security controls, tests/results, status, and remaining work. Allowed statuses: Not Started, In Progress, Implemented, Tested, Completed, Blocked. A visible control alone is never completion.
+Statuses: **Not Started**, **In Progress**, **Implemented**, **Tested**, **Completed**, **Blocked**. A section is not complete because it appears in the UI. A feature requires implementation and verification before it can be marked Tested or Completed.
 
-## Original PDF section inventory
+## Master section inventory
 
-| Feature ID | Feature name | Module / phase | Dependencies | Implementation and test status | Remaining work |
-| --- | --- | --- | --- | --- | --- |
-| PDF-SEC-01 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-02 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-03 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-04 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-05 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-06 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-07 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-08 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-09 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-10 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-11 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-12 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-13 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-14 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-15 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-16 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-17 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-18 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-19 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-20 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-21 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-22 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-23 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-24 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-25 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-26 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-27 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-28 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-29 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-30 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-31 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-32 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-33 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-34 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-35 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-36 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-37 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-38 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-39 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-40 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
-| PDF-SEC-41 | Source section title unavailable | Unclassified / TBD | Source PDF | Blocked; not extracted | Read PDF and enumerate each feature |
+| ID | Section | Level | Requirements | Phase | Status | Current implementation / remaining work |
+| --- | --- | --- | ---: | --- | --- | --- |
+| EDIX-01 | Viewing & Navigation | 1 | 27 | 3–4 | In Progress | Browser-based local PDF preview only; implement the full viewer and verify all 27 requirements. |
+| EDIX-02 | Page Management | 1 | 23 | 5 | Not Started | Implement and test page operations. |
+| EDIX-03 | Basic Content Additions | 1 | 23 | 4 | Not Started | Implement and test content insertion tools. |
+| EDIX-04 | Basic Annotation | 1 | 16 | 4 | Not Started | Implement and test annotation tools and export. |
+| EDIX-05 | Save & Share | 1 | 14 | 4 | Not Started | Implement save, export, recovery, and sharing behavior. |
+| EDIX-06 | Handwriting & Drawing Tools | 2 | 36 | 4 | Not Started | Implement pen, eraser, selection, and stylus behavior. |
+| EDIX-07 | Text & Content Editing | 2 | 34 | 4 | Not Started | Implement text and object editing with PDF limitations documented. |
+| EDIX-08 | Forms | 2 | 19 | 4 | Not Started | Implement form field editing and data import/export. |
+| EDIX-09 | Basic Security | 2 | 30 | 8 | Not Started | Implement authorized protection, sanitization, and privacy controls. |
+| EDIX-10 | Basic Conversion | 2 | 27 | 6 | Not Started | Implement actual conversions and quality reporting. |
+| EDIX-11 | Page Layout Tools | 2 | 14 | 4 | Not Started | Implement layout, comparison, and preview controls. |
+| EDIX-12 | Advanced Editing | 3 | 30 | 5 | Not Started | Implement and test advanced PDF content and optimization tools. |
+| EDIX-13 | Scanning & OCR | 3 | 28 | 6 | Not Started | Implement scan workflows and multilingual OCR. |
+| EDIX-14 | Advanced Conversion | 3 | 11 | 6 | Not Started | Implement office conversion, batch jobs, and history. |
+| EDIX-15 | Advanced Security | 3 | 14 | 8 | Not Started | Implement permanent redaction and certificate-backed signing. |
+| EDIX-16 | India-Specific Document Tools | 3 | 31 | 11 | Not Started | Implement and verify regional document workflows; no unofficial government integrations. |
+| EDIX-17 | AI Features | 4 | 39 | 11 | Not Started | Implement provider-backed tools with privacy, citation, and credential controls. |
+| EDIX-18 | Student Features | 4 | 27 | 11 | Not Started | Implement study tools and verify generated results. |
+| EDIX-19 | Accessibility | 4 | 18 | 2, 9 | Not Started | Audit the website and generated PDFs against accessibility requirements. |
+| EDIX-20 | Cloud & Sync | 5 | 17 | 10 | Not Started | Requires authenticated backend, providers, sync conflict handling, and storage. |
+| EDIX-21 | Collaboration | 5 | 23 | 10 | Not Started | Requires permissions, real-time services, notifications, and audit history. |
+| EDIX-22 | Productivity & Organization | 5 | 22 | 3, 10 | Not Started | Requires document management and persistent user data. |
+| EDIX-23 | Business & Startup Features | 5 | 25 | 10 | Not Started | Requires plans, billing integrations, team controls, and admin services. |
+| EDIX-24 | PDF Creation Tools | 6 | 16 | 6 | Not Started | Implement document builders and validate generated PDFs. |
+| EDIX-25 | Printing & Output | 6 | 12 | 6 | Not Started | Implement and test print layouts and output options. |
+| EDIX-26 | Media & Interactive Content | 6 | 10 | 6 | Not Started | Implement supported rich content and presentation workflows. |
+| EDIX-27 | Technical & Architecture Features | 7 | 20 | 1, 8 | Not Started | Define processing architecture and validate performance, recovery, and monitoring. |
+| EDIX-28 | Settings & Customization | 7 | 14 | 2, 3 | Not Started | Theme preference is available; implement and test remaining preferences and controls. |
+| EDIX-29 | Document Insights & Analysis | 7 | 10 | 5, 6 | Not Started | Implement metadata, readability, and document health analysis. |
+| EDIX-30 | Dashboard & File Management | 8 | 26 | 3 | Not Started | Requires accounts, persistent files, folders, and upload management. |
+| EDIX-31 | PDF Tools Hub | 8 | 27 | 2, 5–6 | In Progress | The section directory is present; only local PDF preview is available as a tool. |
+| EDIX-32 | Authentication & Account | 8 | 22 | 7 | Not Started | Requires secure backend authentication and account flows. |
+| EDIX-33 | Upload & File Security | 8 | 24 | 8 | Not Started | Current local preview has basic checks only; implement backend validation and security controls. |
+| EDIX-34 | Error Handling & Recovery | 8 | 17 | 8–9 | Not Started | Implement recovery and error handling across processing tools. |
+| EDIX-35 | Database Design | 8 | 22 | 1, 7 | Not Started | No database is present; design and migrate only when backend work is approved. |
+| EDIX-36 | Backend Architecture & API | 8 | 23 | 1, 7 | Not Started | No API or backend is present. |
+| EDIX-37 | Testing & QA | 8 | 16 | 9 | In Progress | Static-site and preview checks exist; remaining test types require real features. |
+| EDIX-38 | Tech Stack & Project Structure | 9 | 17 | 1 | Blocked | The earlier request selected plain HTML/CSS/JavaScript instead of the framework stack listed in the source. |
+| EDIX-39 | UI/UX Design System | 9 | 15 | 2 | In Progress | Red/black brand refresh and responsive page are implemented; full application design system remains. |
+| EDIX-40 | Deliverables & Documentation | 9 | 14 | 1–11 | In Progress | Static-site and source requirements are documented; backend deliverables remain. |
+| EDIX-41 | Deployment & DevOps | 9 | 13 | 10–11 | In Progress | Static GitHub Pages deployment is configured; production backend infrastructure remains. |
 
-The 866+ individual source features cannot be enumerated or assigned IDs until the PDF is available. Do not treat 41 placeholders as feature coverage.
+**Count check:** 41 sections · 866 requirements. Status is tracked at section level; no section is marked Completed. The local PDF preview is a limited browser utility, not a complete PDF viewer/editor implementation.
 
-## Scope explicitly present in the pasted prompt
+## Current working scope
 
-These are high-level requirements visible in the prompt, not a substitute for the missing per-feature inventory. Items not called out as implemented/tested below remain **Not Started**.
-
-| Module | Known scope | Phase |
+| Feature | Status | Implementation and verification |
 | --- | --- | --- |
-| Web foundation and design | Plain HTML/CSS/JavaScript website, responsive interface, themes, accessibility, SEO, public pages | 1–2 |
-| User workspace | Registration, authentication, user dashboard, document/folder/project management, preferences | 3 |
-| PDF viewer and editor | Rendering, navigation, search, thumbnails, bookmarks, text/images, annotations, drawing, signatures, undo/redo | 4–5 |
-| PDF management and conversion | Merge, split, compression, rotate, crop, watermark, protection, page management, office/image conversion, batch jobs | 6–7 |
-| Security and operations | Validation, malware scan, private storage, rate limits, secure sessions, encryption, audit, cleanup, recovery | 8 |
-| AI and productivity | Chat, summary, translation, generation, correction, rewriting, extraction, study tools, analysis, voice, citations | 9 |
-| India-specific utilities | Aadhaar masking, PAN, exam forms, language/date support, GST invoices, templates, WhatsApp, offline-first | 9 |
-| Collaboration and business | Sharing, cloud sync, real-time collaboration, e-sign, subscriptions, payments, admin | 10 |
-| Verification and delivery | Browser, security, performance, responsive/accessibility testing, static hosting, CI/CD, deployment | 11 |
+| EDIX logo and red/black identity | In Progress | Source image is `assets/edix.jpeg`, used in the header, hero, and footer. |
+| Responsive static website | In Progress | `index.html`, `styles.css`, and `script.js`; no framework, build step, or server runtime. |
+| Searchable 41-section roadmap | Tested | Search and level filter use the section inventory in `script.js`; each section links to its source PDF page. |
+| Local PDF preview | Tested | Browser file picker/drop, `.pdf` extension, 25 MiB limit, `%PDF-` prefix, temporary Blob URL, open separately, and close/revoke. |
+| Theme and mobile navigation | Tested | Light/dark preference and responsive navigation use browser-native APIs. |
+| Keyboard shortcuts | Implemented | `/` focuses feature search; Ctrl/Cmd+O opens the PDF picker; Escape closes mobile navigation. |
 
-### PUB-HOME — Public homepage
+## Completion record
 
-- **Module / phase:** Web foundation and design / Phase 2
-- **Description and UI:** Public website homepage with responsive navigation, hero, local preview, tool roadmap, privacy section, planned pricing tiers, FAQ, and footer.
-- **Frontend:** `index.html`, `styles.css`, and `script.js`; no framework or build step.
-- **Backend / API / database:** None; pages are static.
-- **Libraries and dependencies:** Browser-native HTML, CSS, and JavaScript APIs only.
-- **Validation and error handling:** Static in-page anchors; upload control opens a local preview only and rejects unsupported files.
-- **Security:** No document upload or server storage.
-- **Tests and results:** Browser render, theme/navigation, and six requested responsive widths passed; normal load had no console errors.
-- **Status:** Tested
-- **Remaining work:** Complete accessibility and cross-browser review.
-
-### PDF-LOCAL-PREVIEW — Local PDF preview
-
-- **Module / phase:** Basic PDF features / Phase 4
-- **Description and UI:** Choose or drop a PDF and preview it with the browser's built-in PDF viewer.
-- **Frontend:** Browser file input, extension/size/signature checks, temporary Blob URL, iframe preview, open-in-new-tab, and close action in `script.js`.
-- **Backend / API / database:** None; file bytes remain in the browser.
-- **Libraries and dependencies:** No external library.
-- **Validation and error handling:** `.pdf` extension, non-empty file, maximum 25 MB, and `%PDF-` prefix; visible error status and cleanup when closed/replaced/unloaded.
-- **Security:** No network upload; no claim that signature checking is malware scanning or full PDF validation.
-- **Tests and results:** Valid one-page fixture previewed; invalid signature, wrong extension, empty file, and >25 MB files rejected; drag/drop works; no upload request observed; close clears and revokes Blob URL.
-- **Status:** Tested
-- **Remaining work:** Review browser PDF-viewer compatibility across target browsers.
-
-## Phase plan
-
-1. Static website foundation — complete.
-2. Website UI/UX and local PDF preview — current.
-3. Dashboard and accounts.
-4. PDF viewer.
-5. Core editing.
-6. PDF management.
-7. Conversion and OCR.
-8. Security and optimization.
-9. AI, student, and India-specific tools.
-10. Collaboration, subscriptions, payments, and admin.
-11. Testing and deployment.
-
-The source PDF may add features and dependencies to any phase. Reclassify only after extraction.
+Do not mark a feature Implemented until its UI and real behavior exist. Mark Tested only after recording passing tests against its acceptance criteria. Record external-service credentials and backend requirements as Blocked until a secure implementation path exists. Never represent a roadmap card as a functional tool.

@@ -1,23 +1,28 @@
 # Testing report
 
-## Static website checks
+## Checks for the current redesign
 
 | Check | Result |
 | --- | --- |
-| Plain HTML/CSS/JS (no framework or build step) | Passed; `index.html`, `styles.css`, and `script.js` load directly |
-| Local HTTP serving | Passed; Python HTTP server returned 200 for page, stylesheet, script, and favicon |
-| HTML parsing / JavaScript syntax | Passed; Python `HTMLParser` and `node --check script.js` |
-| Homepage render | Passed in browser; no page-script errors on normal load |
-| Responsive widths 360, 390, 768, 1024, 1440, 1920 | Passed; no horizontal overflow |
-| Theme toggle and persistence | Passed; theme updates and survives reload |
-| Mobile navigation open/close | Passed; `aria-expanded` and visibility update, link closes menu |
-| Valid local PDF preview | Passed with a generated one-page PDF; browser preview uses a Blob URL |
-| Invalid signature, wrong extension, empty file, and >25 MB rejection | Passed; each shows its specific error message |
-| Drag-and-drop preview | Passed with a valid PDF fixture |
-| Close cleanup | Passed; preview and links clear and the temporary Blob URL is revoked |
-| PDF data network requests | Passed; no upload/API request observed. The browser PDF viewer made only its local extension requests. |
-| GitHub Pages build | Passed; the Pages API reports `built` for commit `8b1b068`. |
-| Direct public URL check | Blocked in this environment by DNS resolution (`ERR_NAME_NOT_RESOLVED`); the Pages build itself succeeded. |
-| Cross-browser and assistive-technology testing | Not run |
+| Plain HTML/CSS/JavaScript with no build | Passed; no framework or build step is used. |
+| JavaScript syntax (`node --check`) | Passed. |
+| HTML parsing | Passed with Python `HTMLParser`. |
+| Whitespace/error check (`git diff --check`) | Passed. |
+| Local HTTP serving | Passed; page, CSS, JS, favicon, logo, and source PDF all returned HTTP 200. |
+| Logo and source PDF included | Passed; both assets load and the logo images have nonzero dimensions. |
+| Feature inventory counts | Passed; 41 section entries sum to 866 and match the page catalog. |
+| Searchable feature catalog and level filter | Passed; “OCR” returns Scanning & OCR, Level 9 returns four sections, and reset restores all 41. |
+| Local navigation links | Passed; no broken in-page anchors found. |
+| Theme toggle | Passed; theme updates and the selected value is written to browser storage. |
+| Mobile navigation and keyboard shortcut | Passed; menu opens/closes correctly and `/` focuses feature search. |
+| Valid local PDF preview and close cleanup | Passed with the supplied requirements PDF; preview uses Blob URLs, then close restores the upload panel. |
+| Invalid signature, wrong extension, empty file, and >25 MiB rejection | Passed with visible error messages. |
+| PDF data network requests | Passed; no non-static network request was observed during preview. |
+| Console errors | Passed; zero console errors. |
+| Responsive viewport widths 360, 390, 768, 1024, 1440, 1920 | Passed; no horizontal overflow at any tested width. |
+| Cross-browser and assistive-technology testing | Not run. |
+| GitHub Pages live URL | Not re-verified in this update. |
 
-The cleanup test intentionally fetched a revoked Blob URL and produced the expected browser `ERR_FILE_NOT_FOUND` console entry; normal page loads produced no console errors. The full source feature inventory is blocked because the referenced PDF was not supplied. OCR, editing, conversion, authentication, cloud, AI, and payment tests are not applicable until those features exist.
+## Scope note
+
+The current release is a static website with a limited local PDF preview. It is not a full editor or PDF processing service. Security, conversion, OCR, backend, AI, account, and collaboration tests cannot pass until those capabilities are implemented. The PDF preview checks only the file extension, size, and leading signature; this is not malware scanning or full PDF validation.

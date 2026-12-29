@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Replace the framework scaffold with a plain HTML, CSS, and JavaScript website for direct browser hosting.
-- Add responsive navigation, light/dark theme, and a local-only PDF preview with basic file checks.
-- Use the repository's existing GitHub Pages branch-root publishing configuration and document deployment.
-- Keep the cited 41-section/866+ feature inventory marked blocked until its PDF is supplied.
+- Add the user-supplied EDIX by XEVAST logo and refresh the website with a red/black visual identity.
+- Include the supplied 41-section, 866-requirement feature list in the repository.
+- Add a searchable, level-filtered roadmap with per-section counts and links to the source PDF.
+- Keep roadmap capabilities explicitly separate from the available local PDF preview.
+- Document that the current delivery is static HTML/CSS/JavaScript with no backend or PDF editing service.

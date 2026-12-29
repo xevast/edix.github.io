@@ -1,23 +1,29 @@
 # Development progress
 
-## Phase 1 — Static website foundation
+## Requirements source
 
-**Status: Complete.** The project uses only HTML, CSS, and vanilla JavaScript; GitHub Pages publishes the repository root from `main`.
+The supplied PDF is now included in `docs/requirements/`. It defines 41 sections and 866 individual requirements. All sections and counts are represented in the searchable website roadmap and [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md). The requirements are not all implemented: current functionality is the redesigned static site and local PDF preview.
 
-- [x] Root `index.html` entry point
-- [x] Responsive `styles.css` design
-- [x] `script.js` mobile navigation, theme toggle, and local PDF preview
-- [x] No server, package installation, or database required
+## Completed in this update
 
-## Current phase: Browser website and local PDF preview
+- [x] Add the supplied EDIX logo to the repository and use it in the site identity.
+- [x] Refresh the website with a red/black design aligned with the logo.
+- [x] Include the source PDF in the repository and link it from the site.
+- [x] Add searchable, level-filtered coverage of all 41 sections and their source counts.
+- [x] Mark roadmap features separately from the available local PDF preview.
+- [x] Keep the site plain HTML, CSS, and vanilla JavaScript for GitHub Pages.
 
-**Status: In progress.** The homepage includes the tool roadmap, private local preview, privacy notes, planned pricing, and FAQ. The preview is not an editor and sends no file to a server.
+## Current working scope
 
-- [x] Static pages, styles, and script are repository-root assets for GitHub Pages
-- [x] PDF extension, 25 MB size, and leading signature checks
-- [x] Complete local preview, error-state, theme, navigation, and responsive tests
-- [x] Confirm GitHub Pages is configured for the `main` branch root
-- [x] Confirm GitHub Pages reports a successful build for the current commit
-- [ ] Build public tool pages as their real functionality becomes available
+- [x] Responsive public website and mobile navigation.
+- [x] Light/dark theme preference.
+- [x] Search/filter of 41 requirement sections and links to source pages.
+- [x] Choose/drop PDF preview up to 25 MiB, with extension, size, and leading signature checks.
+- [x] Close/replace cleanup of temporary preview Blob URLs.
+- [x] Keyboard shortcuts: `/`, Ctrl/Cmd+O, and Escape for mobile menu.
+- [ ] Full PDF viewer, editing, page operations, and annotations.
+- [ ] Conversion, OCR, security processing, and backend features.
+- [ ] AI, student, India-specific, cloud, collaboration, and business features.
+- [ ] Cross-browser, assistive-technology, and production security testing.
 
-The original PDF's 41 sections/866+ features are **Blocked** until the source PDF is provided; see `FEATURE_TRACKER.md`.
+See [`FEATURE_TRACKER.md`](FEATURE_TRACKER.md) for section-level statuses and current limits. A catalog entry does not indicate the feature works.
